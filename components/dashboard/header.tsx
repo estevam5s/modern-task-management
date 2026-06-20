@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { MobileNav } from "./mobile-nav"
+import { createClient } from "@/lib/supabase/client"
+import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 
 interface HeaderProps {
@@ -14,6 +16,16 @@ interface HeaderProps {
 }
 
 export function Header({ title, description, actions }: HeaderProps) {
+  const [user, setUser] = useState<{ name: string; email: string }>({ name: "Usuário", email: "" })
+  useEffect(() => {
+    const db = createClient()
+    db.auth.getUser().then(async ({ data: { user } }) => {
+      if (!user) return
+      const { data: prof } = await db.from("profiles").select("full_name").eq("id", user.id).single()
+      setUser({ name: prof?.full_name || user.email?.split("@")[0] || "Usuário", email: user.email || "" })
+    })
+  }, [])
+  const initials = user.name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase() || "U"
   return (
     <header className="space-y-3 md:space-y-4 animate-slide-in-up">
       <div className="flex items-center justify-between gap-3">
@@ -51,12 +63,12 @@ export function Header({ title, description, actions }: HeaderProps) {
 
           <div className="flex items-center gap-2 pl-2 md:pl-3 border-l border-border">
             <Avatar className="w-7 h-7 md:w-8 md:h-8 ring-2 ring-primary/20 transition-all duration-300 hover:ring-primary/40">
-              <AvatarImage src="/profile.jpg" alt="Jessin Sam" />
-              <AvatarFallback className="text-xs">JS</AvatarFallback>
+              <AvatarImage src="/profile.jpg" alt={user.name} />
+              <AvatarFallback className="text-xs">{initials}</AvatarFallback>
             </Avatar>
             <div className="text-xs hidden sm:block">
-              <p className="font-semibold text-foreground">Jessin Sam</p>
-              <p className="text-muted-foreground text-[10px]">jessin@gmail.com</p>
+              <p className="font-semibold text-foreground">{user.name}</p>
+              <p className="text-muted-foreground text-[10px]">{user.email}</p>
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
-const USER_PREFIXES = ['/dashboard', '/tasks', '/calendar', '/team', '/analytics', '/settings', '/account', '/support', '/billing', '/onboarding']
+const USER_PREFIXES = ['/dashboard', '/tasks', '/calendar', '/team', '/analytics', '/settings', '/help', '/account', '/support', '/billing', '/onboarding']
 const ADMIN_PREFIX = '/admin'
 
 export async function middleware(request: NextRequest) {

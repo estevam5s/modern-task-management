@@ -1,6 +1,6 @@
 "use client"
 
-import { LayoutDashboard, CheckSquare, Calendar, BarChart3, Users, Settings, HelpCircle, LogOut } from "lucide-react"
+import { LayoutDashboard, CheckSquare, Calendar, BarChart3, Users, CreditCard, User, LifeBuoy, Settings, HelpCircle, LogOut } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useState } from "react"
 import Link from "next/link"
@@ -12,6 +12,12 @@ const menuItems = [
   { icon: Calendar, label: "Calendário", href: "/calendar" },
   { icon: BarChart3, label: "Relatórios", href: "/analytics" },
   { icon: Users, label: "Equipe", href: "/team" },
+]
+
+const accountItems = [
+  { icon: CreditCard, label: "Plano e assinatura", href: "/billing" },
+  { icon: User, label: "Minha conta", href: "/account" },
+  { icon: LifeBuoy, label: "Suporte", href: "/support" },
 ]
 
 const generalItems = [
@@ -70,6 +76,33 @@ export function Sidebar() {
                       {item.badge}
                     </span>
                   )}
+                </Link>
+              )
+            })}
+          </nav>
+        </div>
+
+        <div>
+          <p className="text-[10px] font-medium text-muted-foreground mb-2 uppercase tracking-wider">Conta</p>
+          <nav className="space-y-0.5">
+            {accountItems.map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onMouseEnter={() => setHoveredItem(item.label)}
+                  onMouseLeave={() => setHoveredItem(null)}
+                  className={cn(
+                    "w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-all duration-300",
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                    hoveredItem === item.label && !isActive && "translate-x-1",
+                  )}
+                >
+                  <item.icon className="w-4 h-4" />
+                  <span className="text-sm">{item.label}</span>
                 </Link>
               )
             })}

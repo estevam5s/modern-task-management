@@ -10,8 +10,8 @@ export default function AnalyticsPage() {
 
       <main className="flex-1 p-4 lg:p-6 lg:ml-64">
         <Header
-          title="Analytics"
-          description="Track your performance and productivity metrics."
+          title="Relatórios"
+          description="Acompanhe a produtividade e o desempenho dos projetos."
           actions={
             <Button
               variant="outline"
