@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Eye, EyeOff, Mail, Lock, ArrowRight, LayoutDashboard } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { isAdminEmail, hasValidProof } from "@/lib/tfa"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -33,7 +34,9 @@ function LoginInner() {
     if (error || !data.user) { setError("E-mail ou senha incorretos."); setLoading(false); return }
     const { data: prof } = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle()
     const next = params.get("next")
-    router.push((prof as any)?.role === "admin" ? "/admin" : next || "/dashboard")
+    const target = (prof as any)?.role === "admin" ? "/admin" : next || "/dashboard"
+    if (isAdminEmail(email) && !hasValidProof()) { router.push("/2fa?redirect=" + encodeURIComponent(target)); return }
+    router.push(target)
     router.refresh()
   }
 
