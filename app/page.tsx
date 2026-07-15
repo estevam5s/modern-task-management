@@ -2,6 +2,7 @@ import Link from "next/link"
 import { CheckCircle2, LayoutDashboard, Calendar, Users, BarChart3, Zap, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PricingSection } from "@/components/marketing/pricing-section"
+import { MobileMenu } from "@/components/marketing/mobile-menu"
 
 const FEATURES = [
   { icon: LayoutDashboard, title: "Projetos e tarefas", text: "Organize tudo em projetos, listas e quadros com prioridades e prazos." },
@@ -19,7 +20,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><LayoutDashboard className="size-4" /></span>
+            <img src="/brand-logo.png" alt="Donezo" className="size-8 rounded-lg object-contain" />
             Donezo
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
@@ -28,8 +29,9 @@ export default function HomePage() {
             <Link href="/sobre" className="hover:text-foreground">Sobre</Link>
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/login"><Button variant="ghost" size="sm">Entrar</Button></Link>
-            <Link href="/register"><Button size="sm">Criar conta grátis</Button></Link>
+            <Link href="/login" className="hidden md:inline-flex"><Button variant="ghost" size="sm">Entrar</Button></Link>
+            <Link href="/register" className="hidden md:inline-flex"><Button size="sm">Criar conta grátis</Button></Link>
+            <MobileMenu />
           </div>
         </div>
       </header>

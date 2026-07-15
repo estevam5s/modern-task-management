@@ -63,7 +63,7 @@ export default function AdminApp() {
       {/* Sidebar */}
       <aside className={`fixed lg:static z-40 inset-y-0 left-0 w-64 bg-background border-r flex flex-col transition-transform ${open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         <div className="h-16 flex items-center gap-2 px-4 border-b font-bold">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-teal-600 text-white"><LayoutDashboard className="size-4" /></span>
+          <img src="/brand-logo.png" alt="Donezo" className="size-8 rounded-lg object-contain" />
           Donezo <Badge variant="secondary" className="ml-auto">Admin</Badge>
         </div>
         <nav className="flex-1 overflow-y-auto p-2 space-y-0.5">

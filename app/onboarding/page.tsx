@@ -27,7 +27,7 @@ export default function OnboardingPage() {
     <div className="min-h-screen bg-gradient-to-b from-teal-50 to-background">
       <div className="container mx-auto px-4 py-12 max-w-5xl">
         <div className="text-center space-y-3 mb-10">
-          <div className="inline-flex items-center gap-2 font-bold text-lg"><LayoutDashboard className="size-5 text-teal-600" /> Donezo</div>
+          <div className="inline-flex items-center gap-2 font-bold text-lg"><img src="/brand-logo.png" alt="Donezo" className="size-5 rounded-lg object-contain" /> Donezo</div>
           <h1 className="text-3xl font-bold">Bem-vindo{fullName ? `, ${fullName.split(" ")[0]}` : ""}! 🐾</h1>
           <p className="text-muted-foreground">Sua conta gratuita já está ativa. Escolha um plano para liberar todos os recursos — ou comece no plano grátis.</p>
           <div className="flex items-center justify-center gap-3 pt-2">

@@ -31,25 +31,15 @@ export function Sidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="fixed top-0 left-0 w-64 bg-card border-r border-border p-4 h-screen overflow-y-auto lg:block">
+    <aside className="fixed top-0 left-0 flex h-screen w-64 flex-col overflow-y-auto border-r border-border bg-card p-4">
       <div className="flex items-center gap-2 mb-6 group cursor-pointer">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:scale-110 duration-300 relative">
-            <div
-              className="w-1.5 h-1.5 rounded-full bg-primary-foreground absolute"
-              style={{ top: "30%", left: "30%" }}
-            />
-            <div
-              className="w-1.5 h-1.5 rounded-full bg-primary-foreground absolute"
-              style={{ top: "30%", right: "30%" }}
-            />
-            <div className="w-3 h-1.5 border-b-2 border-primary-foreground rounded-full absolute bottom-2.5" />
-          </div>
+          <img src="/brand-logo.png" alt="Donezo" className="w-8 h-8 rounded-full object-contain transition-transform group-hover:scale-110 duration-300" />
           <span className="text-lg font-semibold text-foreground">Donezo</span>
         </Link>
       </div>
 
-      <div className="space-y-4">
+      <div className="flex flex-1 flex-col gap-4">
         <div>
           <p className="text-[10px] font-medium text-muted-foreground mb-2 uppercase tracking-wider">Menu</p>
           <nav className="space-y-0.5">
@@ -109,7 +99,7 @@ export function Sidebar() {
           </nav>
         </div>
 
-        <div>
+        <div className="mt-auto pt-4">
           <p className="text-[10px] font-medium text-muted-foreground mb-2 uppercase tracking-wider">Geral</p>
           <nav className="space-y-0.5">
             {generalItems.map((item) => {

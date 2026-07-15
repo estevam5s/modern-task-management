@@ -22,7 +22,7 @@ export default function PanelHeader({ active }: { active?: string }) {
   return (
     <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <Link href="/dashboard" className="flex items-center gap-2 font-bold"><LayoutDashboard className="size-5 text-teal-600" /> Donezo</Link>
+        <Link href="/dashboard" className="flex items-center gap-2 font-bold"><img src="/brand-logo.png" alt="Donezo" className="size-5 rounded-lg object-contain" /> Donezo</Link>
         <nav className="hidden md:flex items-center gap-1">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium ${active === href ? "bg-teal-600 text-white" : "text-muted-foreground hover:bg-accent"}`}>
