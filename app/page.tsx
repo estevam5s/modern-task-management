@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { FeedbackWidget } from "@/components/feedback-widget"
 import { CheckCircle2, LayoutDashboard, Calendar, Users, BarChart3, Zap, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PricingSection } from "@/components/marketing/pricing-section"
@@ -99,6 +100,7 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+      <FeedbackWidget />
     </div>
   )
 }
