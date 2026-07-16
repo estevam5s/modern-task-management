@@ -1,7 +1,18 @@
 import { NextResponse } from 'next/server'
 import { stripe, admin } from '@/lib/api/helpers'
+import { notifyCancellation, notifyDunning } from '@/lib/notify-email'
 
 export const runtime = 'nodejs'
+
+async function emailForCustomer(db: any, customerId?: string): Promise<string | null> {
+  try {
+    if (!customerId) return null
+    const { data: sub } = await db.from('subscriptions').select('user_id').eq('stripe_customer_id', customerId).maybeSingle()
+    if (!sub?.user_id) return null
+    const { data } = await db.auth.admin.getUserById(sub.user_id)
+    return data?.user?.email || null
+  } catch { return null }
+}
 
 async function freePlanSlug(db: any) {
   const { data } = await db.from('plans').select('slug').eq('billing_type', 'free').order('sort_order').limit(1).single()
@@ -60,6 +71,7 @@ export async function POST(req: Request) {
           stripe_subscription_id: null, cancel_at_period_end: false,
           pending_plan_slug: null, pending_cycle: null, pending_effective_at: null,
         }).eq('stripe_customer_id', s.customer)
+        emailForCustomer(db, s.customer).then((to) => to && notifyCancellation(to)).catch(() => {})
         break
       }
       case 'invoice.paid':
@@ -78,6 +90,7 @@ export async function POST(req: Request) {
       case 'invoice.payment_failed': {
         const inv = event.data.object
         if (inv.customer) await db.from('subscriptions').update({ status: 'past_due' }).eq('stripe_customer_id', inv.customer)
+        emailForCustomer(db, inv.customer).then((to) => to && notifyDunning(to)).catch(() => {})
         break
       }
     }
