@@ -33,14 +33,31 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription, images: [siteImage] },
 }
 
-export default function RootLayout({
+async function getBrandStyle(): Promise<string> {
+  try {
+    const { createClient } = await import("@supabase/supabase-js")
+    const sb = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL || "",
+      process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_ROLE || "",
+      { auth: { autoRefreshToken: false, persistSession: false } },
+    )
+    const { data } = await sb.from("brand_settings").select("*").eq("id", 1).maybeSingle()
+    const b: any = data || {}
+    return `:root{--logo-site-px:${b.logo_site_px ?? 40}px;--logo-login-px:${b.logo_login_px ?? 48}px;--logo-dashboard-px:${b.logo_dashboard_px ?? 36}px;--logo-admin-px:${b.logo_admin_px ?? 36}px;--favicon-px:${b.favicon_px ?? 32}px;}`
+  } catch {
+    return ":root{--logo-site-px:40px;--logo-login-px:48px;--logo-dashboard-px:36px;--logo-admin-px:36px;--favicon-px:32px;}"
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const brandStyle = await getBrandStyle()
   return (
     <html lang="en">
-      <body className={`font-sans antialiased`}><ScrollFX />
+      <body className={`font-sans antialiased`}><style dangerouslySetInnerHTML={{ __html: brandStyle }} /><ScrollFX />
         <ThemeProvider defaultTheme="light" storageKey="tasko-theme">
           {children}
         </ThemeProvider>

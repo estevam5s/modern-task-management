@@ -91,12 +91,42 @@ export default function HomePage() {
       </section>
 
       <footer className="border-t">
-        <div className="container mx-auto px-4 py-8 text-sm text-muted-foreground flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>© {new Date().getFullYear()} Donezo — Gestão de Tarefas</span>
-          <div className="flex gap-4">
-            <Link href="/login" className="hover:text-foreground">Entrar</Link>
-            <a href="#precos" className="hover:text-foreground">Preços</a>
-            <Link href="/sobre" className="hover:text-foreground">Sobre</Link>
+        <div className="container mx-auto px-4 py-10">
+          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4 text-sm">
+            <div className="space-y-3">
+              <span className="font-bold text-base">Donezo</span>
+              <p className="text-muted-foreground">Gestão de tarefas e projetos: quadros, calendário, equipe e analytics.</p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-semibold">Produto</h3>
+              <ul className="space-y-1.5 text-muted-foreground">
+                <li><a href="#recursos" className="hover:text-foreground">Recursos</a></li>
+                <li><a href="#precos" className="hover:text-foreground">Preços</a></li>
+                <li><Link href="/sobre" className="hover:text-foreground">Sobre</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-semibold">Conta</h3>
+              <ul className="space-y-1.5 text-muted-foreground">
+                <li><Link href="/login" className="hover:text-foreground">Entrar</Link></li>
+                <li><Link href="/register" className="hover:text-foreground">Criar conta</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-semibold">Legal</h3>
+              <ul className="space-y-1.5 text-muted-foreground">
+                <li><Link href="/privacidade" className="hover:text-foreground">Política de Privacidade</Link></li>
+                <li><Link href="/termos" className="hover:text-foreground">Termos de Uso</Link></li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-8 pt-6 border-t flex flex-col items-center gap-3 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <span className="inline-flex items-center gap-1.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>SSL Secured</span>
+              <span className="inline-flex items-center gap-1.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Pagamento seguro via Stripe</span>
+              <span className="inline-flex items-center gap-1.5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.56 1.24"/></svg>LGPD Compliant</span>
+            </div>
+            <span>© {new Date().getFullYear()} Donezo — Gestão de Tarefas. Todos os direitos reservados.</span>
           </div>
         </div>
       </footer>
