@@ -1,5 +1,4 @@
 import type React from "react"
-import ChatWidgetMount from "@/components/ChatWidgetMount";
 import { ScrollFX } from "@/components/scroll-fx";
 import { CookieConsent } from "@/components/cookie-consent";
 import type { Metadata } from "next"
@@ -8,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
+import ChatwootLoader from "./ChatwootLoader";
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
@@ -62,8 +62,9 @@ export default async function RootLayout({
           {children}
         </ThemeProvider>
         <Analytics />
-      <ChatWidgetMount appName="TaskFlow" accent="#6366f1" />
-        <CookieConsent /></body>
+      
+        <CookieConsent />        <ChatwootLoader />
+      </body>
     </html>
   )
 }
